@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const L = {
+  en: {
+    heading: 'Contact',
+    emailHeading: 'Email',
+    email: 'asier.lopez.gordon [at] fis.uni.lodz.pl',
+    addressHeading: 'Office Address',
+    address: [
+      'Office B 321',
+      'Department of Informatics',
+      'Faculty of Physics and Applied Informatics',
+      'University of Łódź',
+      'ul. Pomorska 149/153, 90-236 Łódź',
+      'Poland',
+    ],
+  },
+  es: {
+    heading: 'Contacto',
+    emailHeading: 'Correo electrónico',
+    email: 'asier.lopez.gordon [arroba] fis.uni.lodz.pl',
+    addressHeading: 'Dirección',
+    address: [
+      'Despacho B 321',
+      'Departamento de Informática',
+      'Facultad de Física e Informática Aplicada',
+      'Universidad de Łódź',
+      'ul. Pomorska 149/153, 90-236 Łódź',
+      'Polonia',
+    ],
+  },
+  pl: {
+    heading: 'Kontakt',
+    emailHeading: 'E-mail',
+    email: 'asier.lopez.gordon [małpa] fis.uni.lodz.pl',
+    addressHeading: 'Adres',
+    address: [
+      'Pokój B 321',
+      'Katedra Informatyki',
+      'Wydział Fizyki i Informatyki Stosowanej',
+      'Uniwersytet Łódzki',
+      'ul. Pomorska 149/153, 90-236 Łódź',
+      'Polska',
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} page="contact">
+  <h2>{L.heading}</h2>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>{L.emailHeading}</h3>
+      <p class="ipa">{L.email}</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>{L.addressHeading}</h3>
+      <ul>
+        {L.address.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

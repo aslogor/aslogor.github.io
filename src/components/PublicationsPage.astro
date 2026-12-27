@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  PROFILES,
+  PREPRINTS,
+  JOURNAL_ARTICLES,
+  CONFERENCE_PAPERS,
+  THESES,
+  COLLABORATORS,
+  buildBibtex,
+  type Publication,
+} from '../data/publications';
+import { formatDate, joinAuthors, UI, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+
+const L = {
+  en: {
+    quote:
+      'I do not hesitate that mathematics deserves to be cultivated for their own sake, and that the theories inapplicable to physics should be so as well as others. Even if the physical aim and the esthetic aim were not united, we ought not to sacrifice either. But more: the two aims are inseparable and the best means of attaining one is to aim at the other, or at least never to lose sight of it.',
+    quoteAuthor: 'Henri Poincaré',
+    quoteWork: 'The Value of Science',
+    interestsHeading: '1. Research Interests',
+    profilesHeading: '2. Academic Profiles',
+    pubsHeading: '3. Publications',
+    preprints: 'Preprints',
+    journals: 'Journal Articles',
+    conferences: 'Conference Papers',
+    theses: 'Theses',
+    collaboratorsHeading: '4. Collaborators',
+    collaboratorsIntro: 'Some colleagues I currently collaborate or have collaborated with:',
+    openQuote: '“',
+    closeQuote: '”',
+  },
+  es: {
+    quote:
+      'No dudo de que las matemáticas merecen ser cultivadas por sí mismas, y que las teorías inaplicables a la física deben serlo tanto como las demás. Aunque el fin físico y el fin estético no estuvieran unidos, no deberíamos sacrificar ninguno de los dos. Es más: ambos fines son inseparables y el mejor medio de alcanzar uno es apuntar al otro, o al menos no perderlo nunca de vista.',
+    quoteAuthor: 'Henri Poincaré',
+    quoteWork: 'El valor de la ciencia',
+    interestsHeading: '1. Intereses de investigación',
+    profilesHeading: '2. Perfiles académicos',
+    pubsHeading: '3. Publicaciones',
+    preprints: 'Preprints',
+    journals: 'Artículos en revistas',
+    conferences: 'Actas de congresos',
+    theses: 'Tesis y trabajos académicos',
+    collaboratorsHeading: '4. Colaboradores',
+    collaboratorsIntro: 'Algunos colegas con los que colaboro actualmente o he colaborado:',
+    openQuote: '«',
+    closeQuote: '»',
+  },
+  pl: {
+    quote:
+      'Nie waham się twierdzić, że matematyka zasługuje na uprawianie dla niej samej, a teorie niemające zastosowania w fizyce powinny być rozwijane na równi z innymi. Nawet gdyby cel fizyczny i estetyczny nie były ze sobą złączone, nie powinniśmy poświęcać żadnego z nich. Co więcej: oba cele są nierozłączne, a najlepszym sposobem osiągnięcia jednego jest dążenie do drugiego — lub przynajmniej nigdy nie tracenie go z oczu.',
+    quoteAuthor: 'Henri Poincaré',
+    quoteWork: 'Wartość nauki',
+    interestsHeading: '1. Zainteresowania badawcze',
+    profilesHeading: '2. Profile naukowe',
+    pubsHeading: '3. Publikacje',
+    preprints: 'Preprinty',
+    journals: 'Artykuły w czasopismach naukowych',
+    conferences: 'Artykuły konferencyjne',
+    theses: 'Dysertacje i prace dyplomowe',
+    collaboratorsHeading: '4. Współpracownicy',
+    collaboratorsIntro: 'Oto niektórzy koledzy, z którymi obecnie współpracuję lub współpracowałem:',
+    openQuote: '„',
+    closeQuote: '”',
+  },
+}[lang];
+
+function renderPubMeta(pub: Publication) {
+  const parts: string[] = [];
+  if (pub.pages) {
+    const abbr = pub.singlePage ? ui.pageAbbr : ui.pagesAbbr;
+    parts.push(`${abbr} ${pub.pages}`);
+  }
+  parts.push(formatDate(pub.date, lang));
+  return parts.join(', ');
+}
+---
+
+<BaseLayout lang={lang} page="publications">
+  <figure class="epigraph">
+    <blockquote>{L.quote}</blockquote>
+    <figcaption>— {L.quoteAuthor}, <em>{L.quoteWork}</em></figcaption>
+  </figure>
+
+  <section class="prose">
+    <h2>{L.interestsHeading}</h2>
+    {lang === 'en' && (
+      <>
+        <p>
+          My main research interests are differential (super)geometry and its applications to
+          mathematical physics. I am particularly interested in symplectic, Poisson, contact,
+          Jacobi, and similar geometric structures, as well as their applications to dynamical
+          systems.
+        </p>
+        <p>
+          In my doctoral dissertation,{' '}
+          <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+            <em>The geometry of dissipation</em>
+          </a>{' '}
+          (September 2024), I considered different geometric frameworks for modelling
+          non-conservative dynamics, with a special emphasis on symmetries and integrability. More
+          specifically, I explored three classes of geometric frameworks modeling dissipative
+          systems: systems with external forces, contact systems, and systems with impacts.
+        </p>
+        <p>
+          In a broad sense, my recent research has been mainly concerned with coordinates in which
+          different geometric structures have a canonical form. On the one hand, I have been working
+          on a notion of complete integrability for contact Hamiltonian dynamics. Together with L.
+          Colombo, M. de León, and M. Lainz, we proved a Liouville-Arnold theorem for contact
+          Hamiltonian systems, leading to action-angle coordinates in which both the contact form
+          and the Hamiltonian dynamics have a canonical expression. On the other hand, together with
+          J. Grabowski, we have been investigating homogeneous one-forms on graded (super)manifolds,
+          constructing homogeneous coordinates in which the differential form has a canonical
+          expression. Both lines of research are in fact connected, as our approach to completely
+          integrable contact systems is based on the one-to-one correspondence between contact and
+          homogeneous symplectic manifolds.
+        </p>
+      </>
+    )}
+
+    {lang === 'es' && (
+      <>
+        <p>
+          Mis principales intereses de investigación son la (super)geometría diferencial y sus
+          aplicaciones a la física matemática. Me interesan especialmente las estructuras
+          simplécticas, de Poisson, de contacto, de Jacobi y estructuras geométricas afines, así
+          como sus aplicaciones a los sistemas dinámicos.
+        </p>
+        <p>
+          En mi tesis doctoral,{' '}
+          <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+            <em>The geometry of dissipation</em>
+          </a>{' '}
+          (septiembre de 2024), estudié distintos marcos geométricos para modelar dinámicas no
+          conservativas, con especial énfasis en las simetrías y la integrabilidad. En particular,
+          exploré tres clases de sistemas disipativos: sistemas con fuerzas externas, sistemas de
+          contacto y sistemas con impactos.
+        </p>
+        <p>
+          En términos generales, mi investigación reciente se centra en coordenadas en las que
+          diversas estructuras geométricas adoptan una forma canónica. Por un lado, junto con L.
+          Colombo, M. de León y M. Lainz, probamos un teorema de Liouville-Arnold para sistemas
+          hamiltonianos de contacto, obteniendo coordenadas acción-ángulo en las que tanto la forma
+          de contacto como la dinámica hamiltoniana tienen una expresión canónica. Por otro lado,
+          junto con J. Grabowski, investigamos 1-formas homogéneas en (super)variedades graduadas,
+          construyendo coordenadas homogéneas en las que la forma diferencial adopta una expresión
+          canónica. Ambas líneas están estrechamente conectadas a través de la correspondencia
+          biyectiva entre variedades de contacto y variedades simplécticas homogéneas.
+        </p>
+      </>
+    )}
+
+    {lang === 'pl' && (
+      <>
+        <p>
+          Moje główne zainteresowania badawcze obejmują (super)geometrię różniczkową oraz jej
+          zastosowania w fizyce matematycznej. Szczególnie interesują mnie struktury symplektyczne,
+          Poissona, kontaktowe, Jacobiego i pokrewne struktury geometryczne oraz ich zastosowania w
+          układach dynamicznych.
+        </p>
+        <p>
+          W mojej rozprawie doktorskiej,{' '}
+          <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+            <em>The geometry of dissipation</em>
+          </a>{' '}
+          (wrzesień 2024), rozważałem różne geometryczne ujęcia dynamiki niezachowawczej, ze
+          szczególnym uwzględnieniem symetrii i całkowalności. W szczególności badałem trzy klasy
+          układów dyssypatywnych: układy z siłami zewnętrznymi, układy kontaktowe oraz układy z
+          uderzeniami (impulsowe).
+        </p>
+        <p>
+          Moje ostatnie badania dotyczą przede wszystkim współrzędnych, w których różne struktury
+          geometryczne przyjmują postać kanoniczną. Z jednej strony, wspólnie z L. Colombo, M. de
+          Leónem i M. Lainzem, udowodniliśmy twierdzenie Liouville'a–Arnolda dla kontaktowych
+          układów hamiltonowskich, prowadzące do współrzędnych kąt–działanie. Z drugiej strony,
+          wspólnie z J. Grabowskim, badamy jednorodne 1-formy na rozmaitościach (super)gradowanych,
+          konstruując współrzędne jednorodne sprowadzające je do postaci kanonicznej. Oba kierunki
+          badań łączy wzajemnie jednoznaczna odpowiedniość między rozmaitościami kontaktowymi a
+          jednorodnymi rozmaitościami symplektycznymi.
+        </p>
+      </>
+    )}
+  </section>
+
+  <section>
+    <h2>{L.profilesHeading}</h2>
+    <ul class="profiles-grid">
+      {PROFILES.map((p) => (
+        <li>
+          <a class="profile-card" href={p.url} target="_blank" rel="noopener noreferrer">
+            <span class="profile-badge">{p.badge}</span>
+            <span class="profile-meta">
+              <span class="profile-name">{p.name}</span>
+              {p.detail && <span class="profile-id">{p.detail}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{L.pubsHeading}</h2>
+
+    <h3>{L.preprints}</h3>
+    <ul class="entry-list">
+      {PREPRINTS.map((pub) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            {joinAuthors(pub.authors, lang)}, {L.openQuote}{pub.title}{L.closeQuote},{' '}
+            {formatDate(pub.date, lang)}
+            {pub.arxiv && (
+              <>
+                ,{' '}
+                <a href={`https://arxiv.org/abs/${pub.arxiv}`} target="_blank" rel="noopener noreferrer">
+                  arXiv:{pub.arxiv}
+                </a>
+                {pub.arxivCat && ` [${pub.arxivCat}]`}
+              </>
+            )}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={pub.pdf} target="_blank" rel="noopener noreferrer">{ui.pdf}</a>
+            {pub.arxiv && (
+              <a class="pill" href={`https://arxiv.org/abs/${pub.arxiv}`} target="_blank" rel="noopener noreferrer">
+                arXiv:{pub.arxiv}
+              </a>
+            )}
+            <button type="button" class="pill bibtex-btn" data-bibtex={buildBibtex(pub, 'misc')}>
+              {ui.copyBibtex}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3>{L.journals}</h3>
+    <ul class="entry-list">
+      {JOURNAL_ARTICLES.map((pub) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            {joinAuthors(pub.authors, lang)}, {L.openQuote}{pub.title}{L.closeQuote},{' '}
+            <em>{pub.venue}</em>
+            {pub.volume && (
+              <>
+                {' '}<strong>{pub.volume}</strong>
+                {pub.issue && `(${pub.issue})`}
+              </>
+            )}
+            , {renderPubMeta(pub)}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={pub.pdf} target="_blank" rel="noopener noreferrer">{ui.pdf}</a>
+            {pub.doi && (
+              <a class="pill" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">
+                DOI: {pub.doi}
+              </a>
+            )}
+            <button type="button" class="pill bibtex-btn" data-bibtex={buildBibtex(pub, 'article')}>
+              {ui.copyBibtex}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3>{L.conferences}</h3>
+    <ul class="entry-list">
+      {CONFERENCE_PAPERS.map((pub) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            {joinAuthors(pub.authors, lang)}, {L.openQuote}{pub.title}{L.closeQuote},{' '}
+            {pub.venuePrefix && `${pub.venuePrefix[lang]} `}
+            <em>{pub.venue}</em>
+            {pub.extraVenue && `, ${pub.extraVenue[lang]}`}
+            , {renderPubMeta(pub)}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={pub.pdf} target="_blank" rel="noopener noreferrer">{ui.pdf}</a>
+            {pub.doi && (
+              <a class="pill" href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">
+                DOI: {pub.doi}
+              </a>
+            )}
+            <button type="button" class="pill bibtex-btn" data-bibtex={buildBibtex(pub, 'inproceedings')}>
+              {ui.copyBibtex}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h3>{L.theses}</h3>
+    <ul class="entry-list">
+      {THESES.map((t) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            <strong>{t.degree[lang]}:</strong> {L.openQuote}{t.title}{L.closeQuote},{' '}
+            {t.institution[lang]}, {formatDate(t.date, lang)}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={t.pdf} target="_blank" rel="noopener noreferrer">{ui.pdf}</a>
+            {t.arxiv && (
+              <a class="pill" href={`https://arxiv.org/abs/${t.arxiv}`} target="_blank" rel="noopener noreferrer">
+                arXiv:{t.arxiv}{t.arxivCat ? ` [${t.arxivCat}]` : ''}
+              </a>
+            )}
+            {t.doi && (
+              <a class="pill" href={`https://doi.org/${t.doi}`} target="_blank" rel="noopener noreferrer">
+                DOI: {t.doi}
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{L.collaboratorsHeading}</h2>
+    <p>{L.collaboratorsIntro}</p>
+    <ul class="clean-list">
+      {COLLABORATORS.map((c) => (
+        <li>
+          {c.url ? (
+            <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
+          ) : (
+            c.name
+          )}{' '}
+          ({c.affiliation[lang]})
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <script is:inline define:vars={{ copiedText: ui.copied, copyText: ui.copyBibtex }}>
+    document.querySelectorAll('.bibtex-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var bib = btn.getAttribute('data-bibtex') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(bib).then(function () {
+            btn.textContent = copiedText;
+            setTimeout(function () { btn.textContent = copyText; }, 1600);
+          });
+        }
+      });
+    });
+  </script>
+</BaseLayout>

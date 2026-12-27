@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TEACHING_YEARS } from '../data/teaching';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const L = {
+  en: {
+    bookHeading: '1. Published Textbook',
+    bookCitation:
+      'V. M. Jiménez Morales and A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; 2nd ed. 2025), ISBN: 978-84-19947-50-5 (1st ed.), 978-84-10409-21-7 (2nd ed.).',
+    bookLink: 'Publisher page',
+    expHeading: '2. Teaching Experience',
+    expIntro:
+      'I currently teach problem classes for Physics and Computer Science students at the University of Łódź. During my predoctoral period, I taught problem classes at the Department of Mathematics at the Autonomous University of Madrid.',
+  },
+  es: {
+    bookHeading: '1. Libro de texto para la UNED',
+    bookCitation:
+      'V. M. Jiménez Morales y A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; 2.ª ed. 2025), ISBN: 978-84-19947-50-5 (1.ª ed.), 978-84-10409-21-7 (2.ª ed.).',
+    bookLink: 'Página de la editorial',
+    expHeading: '2. Experiencia docente',
+    expIntro:
+      'Actualmente imparto clases de problemas para estudiantes de Física y de Informática en la Universidad de Łódź. Durante mi etapa predoctoral impartí clases de problemas en el Departamento de Matemáticas de la Universidad Autónoma de Madrid (cursos 2022–2023 y 2023–2024).',
+  },
+  pl: {
+    bookHeading: '1. Podręcznik akademicki',
+    bookCitation:
+      'V. M. Jiménez Morales i A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; wyd. 2, 2025), ISBN: 978-84-19947-50-5 (wyd. 1), 978-84-10409-21-7 (wyd. 2).',
+    bookLink: 'Strona wydawnictwa',
+    expHeading: '2. Doświadczenie dydaktyczne',
+    expIntro:
+      'Obecnie prowadzę ćwiczenia dla studentów fizyki i informatyki na Uniwersytecie Łódzkim. W czasie studiów doktoranckich prowadziłem ćwiczenia w Katedrze Matematyki Uniwersytetu Autonomicznego w Madrycie.',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} page="teaching">
+  <figure class="epigraph">
+    <blockquote>
+      Nuestras horas son minutos<br />
+      cuando esperamos saber,<br />
+      y siglos cuando sabemos<br />
+      lo que se puede aprender.
+    </blockquote>
+    <figcaption>— Antonio Machado, <em>Proverbios y cantares</em></figcaption>
+  </figure>
+
+  <section>
+    <h2>{L.bookHeading}</h2>
+    <div class="book-showcase">
+      <a
+        href="https://www.editorialsanzytorres.com/libros/integracion-en-variedades/9788410409217/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          class="book-cover"
+          src="/images/libro_integracion.jpg"
+          alt="Integración en variedades"
+        />
+      </a>
+      <div>
+        <p>{L.bookCitation}</p>
+        <a
+          class="pill pill-pdf"
+          href="https://www.editorialsanzytorres.com/libros/integracion-en-variedades/9788410409217/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {L.bookLink} ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>{L.expHeading}</h2>
+    <p>{L.expIntro}</p>
+
+    {TEACHING_YEARS.map((y) => (
+      <div>
+        <h3>{y.period[lang]} ({y.institution[lang]})</h3>
+        <ul class="clean-list">
+          {y.courses[lang].map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    ))}
+
+    {lang === 'es' && (
+      <div>
+        <h3>Materiales de cursos anteriores (UAM, 2022–2023)</h3>
+        <ul class="clean-list">
+          <li>
+            <strong>Matemáticas (Grado en Bioquímica):</strong>{' '}
+            <a href="/Docencia/Bioquimica_2022/guia_bioquimica_2022.pdf" target="_blank" rel="noopener noreferrer">Guía docente (PDF)</a> ·{' '}
+            <a href="/Docencia/Bioquimica_2022/ejercicio_1_2.pdf" target="_blank" rel="noopener noreferrer">Ejercicio 2 de la hoja 1 (PDF)</a> ·{' '}
+            <a href="/Docencia/bibliografia_matematicas.zip" target="_blank" rel="noopener noreferrer">Bibliografía (ZIP)</a>
+          </li>
+          <li>
+            <strong>Matemáticas (Grado en Ciencia y Tecnología de los Alimentos):</strong>{' '}
+            <a href="/Docencia/CTA_2022/guia_alimentacion_2022.pdf" target="_blank" rel="noopener noreferrer">Guía docente (PDF)</a> ·{' '}
+            <a href="/Docencia/tabla_derivadas.pdf" target="_blank" rel="noopener noreferrer">Tabla de derivadas (PDF)</a> ·{' '}
+            <a href="/Docencia/bibliografia_matematicas.zip" target="_blank" rel="noopener noreferrer">Bibliografía (ZIP)</a>
+          </li>
+        </ul>
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { EVENTS } from '../data/events';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang} page="home">
+  {lang === 'en' && (
+    <>
+      <section class="about-grid">
+        <div class="prose">
+          <h2>1. About Me</h2>
+          <p>
+            I am a mathematical physicist and differential geometer, currently holding a position of
+            assistant professor (<em>adiunkt</em>) at the{' '}
+            <a
+              href="https://www.uni.lodz.pl/en/ul-faculties-and-units/faculty-of-physics-and-applied-informatics"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Faculty of Physics and Applied Informatics at the University of Łódź
+            </a><sup><a href="#fn-lodz">1</a></sup> (Poland). Previously, I was a postdoc at the
+            Institute of Mathematics of the Polish Academy of Sciences (
+            <a href="https://www.impan.pl/en" target="_blank" rel="noopener noreferrer">IM PAN</a>)
+            in Warsaw, under the mentorship of Prof.{' '}
+            <a href="https://www.impan.pl/~jagrab/" target="_blank" rel="noopener noreferrer">
+              Janusz Grabowski
+            </a>. In September 2024, I defended my PhD, with a dissertation titled{' '}
+            <em>The geometry of dissipation</em> (
+            <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+              arXiv:2409.11947
+            </a>), under the supervision of Prof.{' '}
+            <a href="https://www.manueldeleon.es/" target="_blank" rel="noopener noreferrer">
+              Manuel de León
+            </a>, at the Institute of Mathematical Sciences (
+            <a href="https://www.icmat.es/" target="_blank" rel="noopener noreferrer">ICMAT</a>) in
+            Madrid, Spain.
+          </p>
+
+          <div class="cv-callout">
+            Curriculum Vitae:{' '}
+            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV (English, PDF)</a>
+          </div>
+
+          <p>
+            My name is pronounced <span class="ipa" title="IPA">/aˈsjeɾ ˈlopeθ ɡoɾˈdon/</span>
+            <button
+              type="button"
+              class="play-audio"
+              onclick="document.getElementById('name-audio').play()"
+              title="Listen"
+              aria-label="Listen to the pronunciation of my name"
+            >🔊</button>.
+            <audio id="name-audio" src="/myname.mp3" preload="none"></audio> It is actually spelled
+            “Asier López Gordón”, where both “López” and “Gordón” are surnames<sup><a href="#fn-name">2</a></sup>.
+            To avoid confusion with a middle name, I usually join my surnames with a hyphen in
+            academic contexts. The acute accents (“ó”) mark the stressed syllables, though
+            “Lopez-Gordon” is acceptable for systems lacking character support.
+          </p>
+        </div>
+
+        <figure class="portrait-frame">
+          <img
+            class="portrait-img"
+            src="/images/foto_perfil.jpeg"
+            alt="Portrait of Asier López-Gordón"
+            width="180"
+            height="225"
+          />
+        </figure>
+      </section>
+
+      <section>
+        <h2>2. Upcoming and Ongoing Events</h2>
+        <ul class="clean-list">
+          {EVENTS.map((ev) => (
+            <li>
+              <a href={ev.url} target="_blank" rel="noopener noreferrer">{ev.title}</a> ({ev.schedule.en})
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside class="footnotes">
+        <p id="fn-lodz">
+          <sup>1</sup> Pronounced <span class="ipa">[ˈwut͡ɕ]</span>
+          <button
+            type="button"
+            class="play-audio"
+            onclick="document.getElementById('lodz-audio').play()"
+            title="Listen"
+            aria-label="Listen to the pronunciation of Łódź"
+          >🔊</button>, roughly “wootch”.
+          <audio id="lodz-audio" src="/lodz.mp3" preload="none"></audio>
+        </p>
+        <p id="fn-name">
+          <sup>2</sup> See{' '}
+          <a href="https://en.wikipedia.org/wiki/Spanish_naming_customs" target="_blank" rel="noopener noreferrer">
+            Spanish naming customs
+          </a>{' '}
+          on Wikipedia.
+        </p>
+      </aside>
+    </>
+  )}
+
+  {lang === 'es' && (
+    <>
+      <section class="about-grid">
+        <div class="prose">
+          <h2>1. Acerca de mí</h2>
+          <p>
+            Soy físico matemático y geómetra diferencial; actualmente trabajo como profesor ayudante
+            (<em>adiunkt</em>) en la{' '}
+            <a
+              href="https://www.uni.lodz.pl/en/ul-faculties-and-units/faculty-of-physics-and-applied-informatics"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Facultad de Física e Informática Aplicada de la Universidad de Łódź
+            </a><sup><a href="#fn-lodz">1</a></sup> (Polonia). Previamente trabajé como investigador
+            postdoctoral en el Instituto de Matemáticas de la Academia Polaca de Ciencias (
+            <a href="https://www.impan.pl/en" target="_blank" rel="noopener noreferrer">IM PAN</a>),
+            en Varsovia, con el Prof.{' '}
+            <a href="https://www.impan.pl/~jagrab/" target="_blank" rel="noopener noreferrer">
+              Janusz Grabowski
+            </a>. Obtuve mi doctorado en septiembre de 2024 en el Instituto de Ciencias Matemáticas (
+            <a href="https://www.icmat.es/" target="_blank" rel="noopener noreferrer">ICMAT</a>) de
+            Madrid, bajo la supervisión del Prof.{' '}
+            <a href="https://www.manueldeleon.es/" target="_blank" rel="noopener noreferrer">
+              Manuel de León
+            </a>. Mi tesis se titula <em>La geometría de la disipación</em> (
+            <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+              arXiv:2409.11947
+            </a>).
+          </p>
+
+          <div class="cv-callout">
+            Currículum:{' '}
+            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV (en inglés, PDF)</a>
+          </div>
+
+          <p>
+            Aunque «López» y «Gordón» son mis dos apellidos, en contextos académicos internacionales
+            suelo escribirlos unidos por un guion, con el fin de evitar la confusión con un segundo
+            nombre. También es posible escribirlos sin tildes.
+          </p>
+        </div>
+
+        <figure class="portrait-frame">
+          <img
+            class="portrait-img"
+            src="/images/foto_perfil.jpeg"
+            alt="Retrato de Asier López Gordón"
+            width="180"
+            height="225"
+          />
+        </figure>
+      </section>
+
+      <section>
+        <h2>2. Próximos eventos y seminarios</h2>
+        <ul class="clean-list">
+          {EVENTS.map((ev) => (
+            <li>
+              <a href={ev.url} target="_blank" rel="noopener noreferrer">{ev.title}</a> ({ev.schedule.es})
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside class="footnotes">
+        <p id="fn-lodz">
+          <sup>1</sup> Se pronuncia <span class="ipa">[ˈwut͡ɕ]</span>
+          <button
+            type="button"
+            class="play-audio"
+            onclick="document.getElementById('lodz-audio').play()"
+            title="Escuchar"
+            aria-label="Escuchar la pronunciación de Łódź"
+          >🔊</button>, aproximadamente «wuch».
+          <audio id="lodz-audio" src="/lodz.mp3" preload="none"></audio>
+        </p>
+      </aside>
+    </>
+  )}
+
+  {lang === 'pl' && (
+    <>
+      <section class="about-grid">
+        <div class="prose">
+          <h2>1. O mnie</h2>
+          <p>
+            Jestem fizykiem matematycznym i geometrą różniczkowym; obecnie pracuję jako adiunkt
+            (nauczyciel akademicki) na{' '}
+            <a href="https://www.wfis.uni.lodz.pl/" target="_blank" rel="noopener noreferrer">
+              Wydziale Fizyki i Informatyki Stosowanej Uniwersytetu Łódzkiego
+            </a>. Wcześniej pracowałem jako postdoc w Instytucie Matematycznym Polskiej Akademii Nauk (
+            <a href="https://www.impan.pl/" target="_blank" rel="noopener noreferrer">IM PAN</a>) w
+            Warszawie, pod opieką prof.{' '}
+            <a href="https://www.impan.pl/~jagrab/" target="_blank" rel="noopener noreferrer">
+              Janusza Grabowskiego
+            </a>. We wrześniu 2024 r. uzyskałem doktorat w Instytucie Nauk Matematycznych (
+            <a href="https://www.icmat.es/" target="_blank" rel="noopener noreferrer">ICMAT</a>) w
+            Madrycie (Hiszpania). Moja praca doktorska nosi tytuł{' '}
+            <em>The geometry of dissipation</em> („Geometria dyssypacji”,{' '}
+            <a href="https://arxiv.org/abs/2409.11947" target="_blank" rel="noopener noreferrer">
+              arXiv:2409.11947
+            </a>), a moim promotorem był prof.{' '}
+            <a href="https://www.manueldeleon.es/" target="_blank" rel="noopener noreferrer">
+              Manuel de León
+            </a>.
+          </p>
+
+          <div class="cv-callout">
+            Życiorys:{' '}
+            <a href="/zyciorys.pdf" target="_blank" rel="noopener noreferrer">Życiorys (polski, PDF)</a>
+            {' · '}
+            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV (angielski, PDF)</a>
+          </div>
+
+          <p>
+            Moje imię i nazwiska wymawia się <span class="ipa" title="IPA">/aˈsjeɾ ˈlopeθ ɡoɾˈdon/</span>
+            <button
+              type="button"
+              class="play-audio"
+              onclick="document.getElementById('name-audio').play()"
+              title="Posłuchaj"
+              aria-label="Posłuchaj wymowy mojego imienia i nazwisk"
+            >🔊</button>.
+            <audio id="name-audio" src="/myname.mp3" preload="none"></audio> Naprawdę nazywam się
+            „Asier López Gordón”, gdzie zarówno „López”, jak i „Gordón” są nazwiskami. Aby uniknąć
+            pomyłki z drugim imieniem, w kontekstach akademickich często łączę je myślnikiem. Można
+            je też zapisywać bez akcentów.
+          </p>
+        </div>
+
+        <figure class="portrait-frame">
+          <img
+            class="portrait-img"
+            src="/images/foto_perfil.jpeg"
+            alt="Portret Asiera López-Gordóna"
+            width="180"
+            height="225"
+          />
+        </figure>
+      </section>
+
+      <section>
+        <h2>2. Nadchodzące i cykliczne wydarzenia</h2>
+        <ul class="clean-list">
+          {EVENTS.map((ev) => (
+            <li>
+              <a href={ev.url} target="_blank" rel="noopener noreferrer">{ev.title}</a> ({ev.schedule.pl})
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )}
+</BaseLayout>

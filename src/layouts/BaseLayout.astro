@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+import { getLocalizedPath, LANGS, UI, type Lang, type PageKey } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page: PageKey | 'links';
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { lang, page, title, description, noindex = false } = Astro.props;
+const ui = UI[lang];
+const pageTitle = title ?? ui.pages[page];
+const navItems: PageKey[] = ['home', 'publications', 'talks', 'teaching', 'contact'];
+const siteUrl = 'https://www.alopezgordon.xyz';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {page !== 'links' &&
+      LANGS.map((l) => (
+        <link rel="alternate" hreflang={l} href={`${siteUrl}${getLocalizedPath(page, l)}`} />
+      ))}
+    {page !== 'links' && (
+      <link rel="alternate" hreflang="x-default" href={`${siteUrl}${getLocalizedPath(page, 'en')}`} />
+    )}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-controls">
+          {page !== 'links' && (
+            <div class="lang-switch" aria-label="Language">
+              {LANGS.map((l, idx) => (
+                <>
+                  {idx > 0 && <span class="lang-sep" aria-hidden="true">·</span>}
+                  <a
+                    href={getLocalizedPath(page, l)}
+                    class:list={['lang-link', { active: l === lang }]}
+                    hreflang={l}
+                    data-lang-choice={l}
+                  >
+                    {l.toUpperCase()}
+                  </a>
+                </>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            class="theme-btn"
+            id="themeToggle"
+            aria-label={ui.theme.toggleLabel}
+            data-label-dark={ui.theme.dark}
+            data-label-light={ui.theme.light}
+          >
+            <span id="themeIcon" aria-hidden="true">☾</span>
+            <span id="themeText">{ui.theme.dark}</span>
+          </button>
+        </div>
+
+        <h1 class="site-title">
+          <a href={getLocalizedPath('home', lang)}>{ui.siteName}</a>
+        </h1>
+        <p class="site-affiliation">{ui.affiliation}</p>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          {navItems.map((key) => (
+            <a
+              href={getLocalizedPath(key, lang)}
+              class:list={[{ active: page === key }]}
+            >
+              {ui.nav[key]}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        {ui.siteName} · {ui.footerNote}
+      </footer>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('themeToggle');
+        var icon = document.getElementById('themeIcon');
+        var text = document.getElementById('themeText');
+        if (!btn || !icon || !text) return;
+
+        function sync() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          icon.textContent = isDark ? '☀' : '☾';
+          text.textContent = isDark ? btn.dataset.labelLight : btn.dataset.labelDark;
+        }
+        sync();
+
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SEMINARS, CONFERENCES, POSTERS, DEFENSES, type TalkEntry } from '../data/talks';
+import { formatDate, UI, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = UI[lang];
+
+const L = {
+  en: {
+    heading: 'Talks and Posters',
+    seminars: '1. Seminars and Colloquia',
+    conferences: '2. Talks at Conferences',
+    posters: '3. Posters',
+    defenses: '4. Thesis Defenses',
+    photoAlt: 'Asier López-Gordón giving a talk',
+  },
+  es: {
+    heading: 'Charlas y pósteres',
+    seminars: '1. Seminarios y coloquios',
+    conferences: '2. Charlas en congresos',
+    posters: '3. Pósteres',
+    defenses: '4. Defensas de tesis y trabajos académicos',
+    photoAlt: 'Asier López Gordón impartiendo una charla',
+  },
+  pl: {
+    heading: 'Wykłady i plakaty',
+    seminars: '1. Seminaria i kolokwia',
+    conferences: '2. Referaty konferencyjne',
+    posters: '3. Plakaty',
+    defenses: '4. Obrony prac dyplomowych i doktorskiej',
+    photoAlt: 'Asier López-Gordón podczas wykładu',
+  },
+}[lang];
+
+function getEventName(entry: TalkEntry): string {
+  return typeof entry.event === 'string' ? entry.event : entry.event[lang];
+}
+
+function getPdfLabel(entry: TalkEntry): string {
+  if (entry.pdfLabel === 'notes') return ui.notes;
+  if (entry.pdfLabel === 'poster') return ui.poster;
+  return ui.slides;
+}
+---
+
+<BaseLayout lang={lang} page="talks">
+  <figure class="figure-centered">
+    <img class="talk-photo" src="/images/foto_charla.JPG" alt={L.photoAlt} />
+  </figure>
+
+  <section>
+    <h2>{L.seminars}</h2>
+    <ul class="entry-list">
+      {SEMINARS.map((item) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            <strong>
+              {item.eventUrl ? (
+                <a href={item.eventUrl} target="_blank" rel="noopener noreferrer">{getEventName(item)}</a>
+              ) : (
+                getEventName(item)
+              )}.
+            </strong>{' '}
+            {item.date && `${formatDate(item.date, lang)}. `}
+            <em>{item.title}.</em>
+            {item.location && ` ${item.location[lang]}`}
+            {item.note && item.note[lang] && ` (${item.note[lang]})`}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={item.pdf} target="_blank" rel="noopener noreferrer">
+              {getPdfLabel(item)} (PDF)
+            </a>
+            {item.video && (
+              <a class="pill" href={item.video} target="_blank" rel="noopener noreferrer">
+                ▶ {ui.video}
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{L.conferences}</h2>
+    <ul class="entry-list">
+      {CONFERENCES.map((item) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            <strong>{getEventName(item)}.</strong>{' '}
+            {item.date && `${formatDate(item.date, lang)}. `}
+            <em>{item.title}.</em>
+            {item.location && ` ${item.location[lang]}`}
+            {item.note && item.note[lang] && ` (${item.note[lang]})`}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={item.pdf} target="_blank" rel="noopener noreferrer">
+              {getPdfLabel(item)} (PDF)
+            </a>
+            {item.video && (
+              <a class="pill" href={item.video} target="_blank" rel="noopener noreferrer">
+                ▶ {ui.video}
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{L.posters}</h2>
+    <ul class="entry-list">
+      {POSTERS.map((item) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            <strong>{getEventName(item)}.</strong>{' '}
+            {item.date && `${formatDate(item.date, lang)}. `}
+            <em>{item.title}.</em>
+            {item.location && ` ${item.location[lang]}`}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={item.pdf} target="_blank" rel="noopener noreferrer">
+              {getPdfLabel(item)} (PDF)
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{L.defenses}</h2>
+    <figure class="figure-centered">
+      <a href="https://xkcd.com/1403/" target="_blank" rel="noopener noreferrer">
+        <img
+          src="/talk_slides/thesis_offense.png"
+          alt="xkcd 1403: Thesis Defense"
+          title="https://xkcd.com/1403/"
+        />
+      </a>
+    </figure>
+    <ul class="entry-list">
+      {DEFENSES.map((item) => (
+        <li class="entry-item">
+          <div class="entry-body">
+            <strong>{getEventName(item)}.</strong>{' '}
+            {item.date && `${formatDate(item.date, lang)}. `}
+            <em>{item.title}.</em>
+            {item.location && ` ${item.location[lang]}`}
+            {item.note && item.note[lang] && ` (${item.note[lang]})`}.
+          </div>
+          <div class="entry-actions">
+            <a class="pill pill-pdf" href={item.pdf} target="_blank" rel="noopener noreferrer">
+              {getPdfLabel(item)} (PDF)
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
