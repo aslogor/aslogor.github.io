@@ -123,7 +123,7 @@ export const UI = {
     video: 'Video',
     pagesAbbr: 'pp.',
     pageAbbr: 'p.',
-    footerNote: 'University of Łódź · Department of Informatics',
+    footerNote: 'University of Łódź · Faculty of Physics and Applied Informatics',
   },
   es: {
     siteName: 'Asier López Gordón',
@@ -157,7 +157,7 @@ export const UI = {
     video: 'Vídeo',
     pagesAbbr: 'págs.',
     pageAbbr: 'pág.',
-    footerNote: 'Universidad de Łódź · Departamento de Informática',
+    footerNote: 'Universidad de Łódź · Facultad de Física e Informática Aplicada',
   },
   pl: {
     siteName: 'Asier López-Gordón',
@@ -191,6 +191,6 @@ export const UI = {
     video: 'Wideo',
     pagesAbbr: 's.',
     pageAbbr: 's.',
-    footerNote: 'Uniwersytet Łódzki · Katedra Informatyki',
+    footerNote: 'Uniwersytet Łódzki · Wydział Fizyki i Informatyki Stosowanej',
   },
 } as const;

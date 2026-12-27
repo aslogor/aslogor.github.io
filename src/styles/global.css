@@ -233,9 +233,22 @@ a:hover {
   font-size: 0.95rem;
 }
 
+.epigraph + .epigraph {
+  margin-top: -0.9rem;
+}
+
 .epigraph blockquote {
   margin: 0;
   font-style: italic;
+}
+
+.epigraph blockquote.epigraph-translation {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .epigraph figcaption {

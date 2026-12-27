@@ -9,8 +9,12 @@ interface Props {
 
 const { lang } = Astro.props;
 
+const LATIN_MAXIM = 'Disce ut semper victurus, vive ut cras moriturus.';
+
 const L = {
   en: {
+    latinQuote: 'Learn as if you were to live forever; live as if you were to die tomorrow.',
+    latinAttribution: 'Latin maxim',
     bookHeading: '1. Published Textbook',
     bookCitation:
       'V. M. Jiménez Morales and A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; 2nd ed. 2025), ISBN: 978-84-19947-50-5 (1st ed.), 978-84-10409-21-7 (2nd ed.).',
@@ -20,6 +24,8 @@ const L = {
       'I currently teach problem classes for Physics and Computer Science students at the University of Łódź. During my predoctoral period, I taught problem classes at the Department of Mathematics at the Autonomous University of Madrid.',
   },
   es: {
+    latinQuote: 'Aprende como si fueras a vivir para siempre; vive como si fueras a morir mañana.',
+    latinAttribution: 'Máxima latina',
     bookHeading: '1. Libro de texto para la UNED',
     bookCitation:
       'V. M. Jiménez Morales y A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; 2.ª ed. 2025), ISBN: 978-84-19947-50-5 (1.ª ed.), 978-84-10409-21-7 (2.ª ed.).',
@@ -29,6 +35,8 @@ const L = {
       'Actualmente imparto clases de problemas para estudiantes de Física y de Informática en la Universidad de Łódź. Durante mi etapa predoctoral impartí clases de problemas en el Departamento de Matemáticas de la Universidad Autónoma de Madrid (cursos 2022–2023 y 2023–2024).',
   },
   pl: {
+    latinQuote: 'Ucz się, jakbyś miał żyć wiecznie; żyj, jakbyś miał umrzeć jutro.',
+    latinAttribution: 'Sentencja łacińska',
     bookHeading: '1. Podręcznik akademicki',
     bookCitation:
       'V. M. Jiménez Morales i A. López-Gordón, Integración en variedades, Editorial Sanz y Torres (2024; wyd. 2, 2025), ISBN: 978-84-19947-50-5 (wyd. 1), 978-84-10409-21-7 (wyd. 2).',
@@ -42,13 +50,31 @@ const L = {
 
 <BaseLayout lang={lang} page="teaching">
   <figure class="epigraph">
-    <blockquote>
+    <blockquote lang="es">
       Nuestras horas son minutos<br />
       cuando esperamos saber,<br />
       y siglos cuando sabemos<br />
       lo que se puede aprender.
     </blockquote>
-    <figcaption>— Antonio Machado, <em>Proverbios y cantares</em></figcaption>
+    {lang === 'en' && (
+      <blockquote class="epigraph-translation">
+        Our hours are minutes<br />
+        when we hope to know,<br />
+        but centuries when we know<br />
+        what it is possible to learn.
+      </blockquote>
+    )}
+    <figcaption>
+      — Antonio Machado, <em lang="es">Proverbios y cantares</em>{lang === 'en' && (
+        <> (<em>Aphorisms and Rhymes</em>, trans. Stanley Appelbaum)</>
+      )}
+    </figcaption>
+  </figure>
+
+  <figure class="epigraph">
+    <blockquote lang="la">{LATIN_MAXIM}</blockquote>
+    <blockquote class="epigraph-translation">{L.latinQuote}</blockquote>
+    <figcaption>— {L.latinAttribution}</figcaption>
   </figure>
 
   <section>

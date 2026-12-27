@@ -1,4 +1,4 @@
-import { formatDateRange, type Lang } from '../i18n/utils';
+import type { Lang } from '../i18n/utils';
 
 export interface AcademicEvent {
   title: string;
@@ -8,26 +8,8 @@ export interface AcademicEvent {
 
 export const EVENTS: AcademicEvent[] = [
   {
-    title: 'International Workshop on k-Contact Geometry and Applications',
-    url: 'https://www.contactgeom2026.uni.lodz.pl/',
-    schedule: {
-      en: formatDateRange(2026, 12, 17, 18, 'en'),
-      es: formatDateRange(2026, 12, 17, 18, 'es'),
-      pl: formatDateRange(2026, 12, 17, 18, 'pl'),
-    },
-  },
-  {
-    title: 'Reading Groupoid',
-    url: 'https://readinggroupoid.org/',
-    schedule: {
-      en: 'Tuesdays at 15:30 CET',
-      es: 'martes a las 15:30 CET',
-      pl: 'wtorki o 15:30 CET',
-    },
-  },
-  {
     title: 'Gamma Seminar',
-    url: 'https://users.fuw.edu.pl/~kmmf/gamma/',
+    url: 'https://gamma-seminar.com/',
     schedule: {
       en: 'Thursdays at 15:15 CET',
       es: 'jueves a las 15:15 CET',

@@ -567,15 +567,6 @@ export const COLLABORATORS: Collaborator[] = [
     },
   },
   {
-    name: 'María Cristina Sardón Muñoz',
-    url: 'https://scholar.google.com/citations?user=pbe8LmIAAAAJ&hl=es',
-    affiliation: {
-      en: 'Technical University of Madrid (UPM), Spain',
-      es: 'Universidad Politécnica de Madrid (UPM), España',
-      pl: 'Politechnika w Madrycie (UPM), Hiszpania',
-    },
-  },
-  {
     name: 'Bartosz Maciej Zawora',
     url: 'https://bmzawora.github.io/',
     affiliation: {

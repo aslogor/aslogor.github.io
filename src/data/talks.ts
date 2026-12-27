@@ -56,7 +56,7 @@ export const SEMINARS: TalkEntry[] = [
   },
   {
     event: 'Geometry and Applications: Modern Mathematical Approaches (Gamma) Seminar',
-    eventUrl: 'https://www.fuw.edu.pl/KMMF/gamma/',
+    eventUrl: 'https://gamma-seminar.com/',
     date: '2026-04-16',
     title: 'The inverse problem for contact Hamiltonian vector fields and applications to stability',
     note: {
@@ -143,7 +143,7 @@ export const SEMINARS: TalkEntry[] = [
   },
   {
     event: 'Geometry and Applications: Modern Mathematical Approaches (Gamma) Seminar',
-    eventUrl: 'https://www.fuw.edu.pl/KMMF/gamma/',
+    eventUrl: 'https://gamma-seminar.com/',
     date: '2023-05-11',
     title: 'An introduction to integrable systems',
     note: {

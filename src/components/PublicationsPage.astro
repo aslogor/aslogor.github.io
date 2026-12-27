@@ -19,12 +19,16 @@ interface Props {
 const { lang } = Astro.props;
 const ui = UI[lang];
 
+const QUOTE_ORIGINAL_FR =
+  'Je n’hésite pas à dire que les mathématiques méritent d’être cultivées pour elles-mêmes et que les théories qui ne peuvent être appliquées à la physique doivent l’être comme les autres. Quand même le but physique et le but esthétique ne seraient pas solidaires, nous ne devrions sacrifier ni l’un ni l’autre. Mais il y a plus\u00A0: ces deux buts sont inséparables et le meilleur moyen d’atteindre l’un c’est de viser l’autre, ou du moins de ne jamais le perdre de vue.';
+
 const L = {
   en: {
     quote:
-      'I do not hesitate that mathematics deserves to be cultivated for their own sake, and that the theories inapplicable to physics should be so as well as others. Even if the physical aim and the esthetic aim were not united, we ought not to sacrifice either. But more: the two aims are inseparable and the best means of attaining one is to aim at the other, or at least never to lose sight of it.',
+      'I do not hesitate to say that mathematics deserves to be cultivated for its own sake, and the theories inapplicable to physics as well as the others. Even if the physical aim and the esthetic aim were not united, we ought not to sacrifice either. But more: these two aims are inseparable and the best means of attaining one is to aim at the other, or at least never to lose sight of it.',
     quoteAuthor: 'Henri Poincaré',
     quoteWork: 'The Value of Science',
+    quoteTranslator: 'trans. George Bruce Halsted',
     interestsHeading: '1. Research Interests',
     profilesHeading: '2. Academic Profiles',
     pubsHeading: '3. Publications',
@@ -39,9 +43,10 @@ const L = {
   },
   es: {
     quote:
-      'No dudo de que las matemáticas merecen ser cultivadas por sí mismas, y que las teorías inaplicables a la física deben serlo tanto como las demás. Aunque el fin físico y el fin estético no estuvieran unidos, no deberíamos sacrificar ninguno de los dos. Es más: ambos fines son inseparables y el mejor medio de alcanzar uno es apuntar al otro, o al menos no perderlo nunca de vista.',
+      'No tengo duda alguna al decir que las matemáticas merecen ser cultivadas por sí mismas, tanto las teorías inaplicables a la física como otras. Incluso si el objetivo físico y el estético no estuviesen unidos, no debemos sacrificar alguno. Hay más: estos dos objetivos son inseparables y el mejor medio para alcanzar uno es apuntar al otro, o por lo menos nunca perderlo de vista.',
     quoteAuthor: 'Henri Poincaré',
     quoteWork: 'El valor de la ciencia',
+    quoteTranslator: 'trad. Emilio Méndez Pinto',
     interestsHeading: '1. Intereses de investigación',
     profilesHeading: '2. Perfiles académicos',
     pubsHeading: '3. Publicaciones',
@@ -56,9 +61,10 @@ const L = {
   },
   pl: {
     quote:
-      'Nie waham się twierdzić, że matematyka zasługuje na uprawianie dla niej samej, a teorie niemające zastosowania w fizyce powinny być rozwijane na równi z innymi. Nawet gdyby cel fizyczny i estetyczny nie były ze sobą złączone, nie powinniśmy poświęcać żadnego z nich. Co więcej: oba cele są nierozłączne, a najlepszym sposobem osiągnięcia jednego jest dążenie do drugiego — lub przynajmniej nigdy nie tracenie go z oczu.',
+      'Nie waham się powiedzieć, że matematyka zasługuje, aby uprawiać ją dla niej samej, i to zarówno w swych działach nie dających stosować się do fizyki, jak we wszystkich innych. Gdyby nawet cel fizyczny nie kojarzył się z celem estetycznym, to i tak nie powinnibyśmy zrzec się ani jednego, ani drugiego. Nie dość na tem; dwa te cele są nieodłączne, i najlepszy sposób dopięcia jednego polega na tem, aby dążyć do drugiego, a przynajmniej nie tracić go z oczu.',
     quoteAuthor: 'Henri Poincaré',
     quoteWork: 'Wartość nauki',
+    quoteTranslator: 'przeł. Ludwik Silberstein',
     interestsHeading: '1. Zainteresowania badawcze',
     profilesHeading: '2. Profile naukowe',
     pubsHeading: '3. Publikacje',
@@ -86,8 +92,11 @@ function renderPubMeta(pub: Publication) {
 
 <BaseLayout lang={lang} page="publications">
   <figure class="epigraph">
-    <blockquote>{L.quote}</blockquote>
-    <figcaption>— {L.quoteAuthor}, <em>{L.quoteWork}</em></figcaption>
+    <blockquote lang="fr">{QUOTE_ORIGINAL_FR}</blockquote>
+    <blockquote class="epigraph-translation">{L.quote}</blockquote>
+    <figcaption>
+      — {L.quoteAuthor}, <em lang="fr">La Valeur de la science</em> (<em>{L.quoteWork}</em>{L.quoteTranslator ? `, ${L.quoteTranslator}` : ''})
+    </figcaption>
   </figure>
 
   <section class="prose">
