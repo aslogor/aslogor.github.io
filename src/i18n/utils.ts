@@ -38,10 +38,15 @@ const MONTHS_PL_GEN = [
 ];
 
 /**
- * Formats an ISO-like date string ("YYYY-MM-DD", "YYYY-MM", or "YYYY")
+ * Formats an ISO-like date string ("YYYY-MM-DD", "YYYY-MM-DD..DD", "YYYY-MM", or "YYYY")
  * into idiomatic English, Spanish, or Polish.
  */
 export function formatDate(iso: string, lang: Lang): string {
+  if (iso.includes('..')) {
+    const [start, endDayStr] = iso.split('..');
+    const [year, month, startDay] = start.split('-').map(Number);
+    return formatDateRange(year, month, startDay, Number(endDayStr), lang);
+  }
   const parts = iso.split('-').map(Number);
   if (parts.length === 1) {
     return String(parts[0]);

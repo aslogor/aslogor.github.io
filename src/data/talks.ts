@@ -175,8 +175,13 @@ export const SEMINARS: TalkEntry[] = [
 export const CONFERENCES: TalkEntry[] = [
   {
     event: 'XXXIV International Fall Workshop on Geometry and Physics',
-    date: '2026',
-    title: 'Homogeneous Darboux and Frobenius theorem on graded manifolds',
+    date: '2026-09-01..04',
+    title: 'Homogeneous Darboux and Frobenius theorems on graded manifolds',
+    location: {
+      en: 'Tarragona, Spain',
+      es: 'Tarragona, España',
+      pl: 'Tarragona, Hiszpania',
+    },
     pdf: '/talk_slides/beamer_Fall2026.pdf',
   },
   {

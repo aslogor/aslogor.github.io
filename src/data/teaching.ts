@@ -21,17 +21,17 @@ export const TEACHING_YEARS: TeachingYear[] = [
     courses: {
       en: [
         'Mathematical Analysis for Physicists III, BSc in Physics',
-        'Introduction to Differential Equations for Physicists III, BSc in Physics',
+        'Introduction to Differential Equations for Physicists, BSc in Physics',
         'Computational Mathematics, MSc in Computer Science',
       ],
       es: [
         'Análisis Matemático para Físicos III, Grado en Física',
-        'Introducción a las Ecuaciones Diferenciales para Físicos III, Grado en Física',
+        'Introducción a las Ecuaciones Diferenciales para Físicos, Grado en Física',
         'Matemática Computacional, Máster en Informática',
       ],
       pl: [
         'Analiza matematyczna dla fizyków III, Fizyka (studia I stopnia)',
-        'Wstęp do równań różniczkowych dla fizyków III, Fizyka (studia I stopnia)',
+        'Wstęp do równań różniczkowych dla fizyków, Fizyka (studia I stopnia)',
         'Matematyka obliczeniowa, Informatyka (studia II stopnia)',
       ],
     },
